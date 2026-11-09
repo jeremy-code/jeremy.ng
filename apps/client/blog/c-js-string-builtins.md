@@ -14,7 +14,7 @@ In the past, writing a function in WebAssembly that could output a JavaScript st
 
 Here's the `.wat` code on how to do it:
 
-```wat
+```wasm
 ;; example.wat
 (module
   (type $i16_array (array (mut i16)))
@@ -47,7 +47,7 @@ Here's the `.wat` code on how to do it:
 
 Compile this with `wasm-as ./example.wat -o ./example.wasm --enable-reference-types --enable-gc`, and then run it with Node using the following script. Since it doesn't need any imports, you can even import directly from the binary using [WebAssembly ESM integration](https://github.com/WebAssembly/esm-integration).
 
-```js
+```javascript
 // index.js
 import { hello } from "./example.wasm";
 
@@ -86,7 +86,7 @@ __attribute__((export_name("hello"))) __externref_t hello()
 }
 ```
 
-```
+```plain
 CompileError: example.wasm: WebAssembly.Module(): Imported builtin function "wasm:js-string" "fromCodePoint" has incorrect signature @+29
 ```
 
@@ -94,7 +94,7 @@ As far as I know, there's no way around this with Clang alone. However, one way 
 
 Let's start with some more WAT. This will be a module, `wasm-js-string.wat`, that only exports the JS string builtins, but wraps them in a function that has a signature usable by Clang. This works because `(ref extern)` is a subtype of `externref`. Note that the exports all have a "\_" prefix; this is because `wasm-merge` also merges the exports together, and we want to prune those after merging. The documentation claims that `wasm-metadce` should be used to do this,[^6] but that seems complicated, so I think we can get away with just using `wasm-opt` (which we'll want to do anyway to get rid of the wrapper functions).
 
-```wat
+```wasm
 ;; wasm-js-string.wat
 (module
   (import "wasm:js-string" "fromCodePoint"
@@ -161,7 +161,7 @@ wasm-opt \
 
 And finally, once again, we can do what we already did before and run it in Node.
 
-```js
+```javascript
 // index.js
 import { hello } from "./example.wasm";
 
@@ -176,7 +176,7 @@ Hello World!
 
 Here is the text form of the final Wasm binary. The interesting bit is that it builds the string directly as a JavaScript string; typically, you would allocate some string in WebAssembly memory, decode it to a JavaScript string, and then free it. It looks fairly similar to the actual C implementation; hopefully in the future, it'll be able to be compiled down to a more straightforward syntax.
 
-```wat
+```wasm
 ;; example.wat
 (module
  (type $0 (func (param i32) (result (ref extern))))
@@ -291,7 +291,7 @@ __attribute__((export_name("hello"))) __externref_t hello()
 }
 ```
 
-```js
+```javascript
 // helpers.js
 export const memory = new WebAssembly.Memory({ initial: 2 });
 
