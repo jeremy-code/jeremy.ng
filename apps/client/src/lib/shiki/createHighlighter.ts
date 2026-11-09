@@ -8,6 +8,7 @@ import {
 import { createJavaScriptRegexEngine } from "shiki/engine/javascript";
 
 const bundledLanguages = {
+  c: () => import("@shikijs/langs/c"),
   css: () => import("@shikijs/langs/css"),
   html: () => import("@shikijs/langs/html"),
   javascript: () => import("@shikijs/langs/javascript"),
@@ -18,6 +19,7 @@ const bundledLanguages = {
   shell: () => import("@shikijs/langs/shell"),
   tsx: () => import("@shikijs/langs/tsx"),
   typescript: () => import("@shikijs/langs/typescript"),
+  wasm: () => import("@shikijs/langs/wasm"),
   yaml: () => import("@shikijs/langs/yaml"),
 } satisfies Record<string, DynamicImportLanguageRegistration>;
 
