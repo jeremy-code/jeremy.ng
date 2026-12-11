@@ -41,7 +41,7 @@
     "lint-staged": "^17.7.0",
     "oxfmt": "^0.82.0",
     "oxlint": "^1.97.0",
-    "oxlint-tsgolint": "^7.0.2009",
+    "tsrs": "7.1.0-rc.2",
     "typescript": "^6.0.3",
     "vitest": "^5.1.2"
   },
