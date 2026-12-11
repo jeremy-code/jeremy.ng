@@ -2,7 +2,7 @@
   "extends": "@jeremyng/tsconfig/tsconfig-react",
   "compilerOptions": {
     "types": [
-      "./src/generated/worker-configuration.d.ts",
+      "./.cloudflare/types/index.d.ts",
       "node",
       "vite/client",
       "@tanstack/react-start",
