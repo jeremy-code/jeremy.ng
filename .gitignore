@@ -21,6 +21,7 @@ coverage/
 
 # Cloudflare
 .wrangler/
+.cloudflare/
 
 # Content Collections
 .content-collections/

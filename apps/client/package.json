@@ -56,7 +56,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@cloudflare/vite-plugin": "^1.72.1",
+    "@cloudflare/vite-plugin": "^2.0.1",
     "@content-collections/cli": "^0.1.10",
     "@content-collections/core": "^0.15.5",
     "@content-collections/vite": "^0.3.2",
@@ -71,6 +71,7 @@
     "@vitejs/plugin-react": "^6.3.1",
     "@vitejs/plugin-rsc": "^0.5.41",
     "@vitest/browser-playwright": "^5.1.2",
+    "cf": "^1.0.0",
     "fontless": "^1.4.1",
     "lightningcss": "^1.33.0",
     "oxc-transform-react": "^0.156.0",

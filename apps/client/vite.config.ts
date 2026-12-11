@@ -24,6 +24,7 @@ const viteConfig = defineConfig({
   plugins: [
     cloudflare({
       viteEnvironment: { name: "ssr", childEnvironments: ["rsc"] },
+      types: { generate: false },
     }),
     contentCollections(),
     tanstackStart({
